@@ -7,7 +7,7 @@
 **Generate pixel-perfect captions** for Bengali, Hindi, English & Hinglish videos — completely free, local-first, and open-source.
 
 [![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-yellow.svg)](https://python.org)
+[![Python 3.10-3.13](https://img.shields.io/badge/Python-3.10--3.13-yellow.svg)](https://python.org)
 [![Next.js 14](https://img.shields.io/badge/Next.js-14-black.svg)](https://nextjs.org)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688.svg)](https://fastapi.tiangolo.com)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -65,7 +65,7 @@
 
 ### Prerequisites
 
-- **Python 3.10+** — [Download](https://python.org/downloads/)
+- **Python 3.10-3.13** — [Download](https://python.org/downloads/)
 - **Node.js 18+** — [Download](https://nodejs.org/)
 - **FFmpeg** — [Download](https://ffmpeg.org/download.html)
 - **Groq API Key** (free) — [Get one here](https://console.groq.com/keys)
@@ -320,7 +320,7 @@ git push origin feature/amazing-feature
 
 ### Minimum
 - 4GB RAM
-- Python 3.10+
+- Python 3.10-3.13
 - Node.js 18+
 - Any modern browser (Chrome, Firefox, Edge)
 - Internet connection (for Groq API calls)

@@ -1,6 +1,7 @@
 import os
 import sys
 from dotenv import load_dotenv
+import uvicorn
 
 # 1. Load context and Inject FFmpeg into PATH immediately
 # This MUST happen before any AI pipeline modules are imported
@@ -61,3 +62,13 @@ app.include_router(jobs.router, prefix="/api")
 
 # v5: Frontend runs as separate Next.js app on port 3000
 # Old CDN static mount removed to prevent route conflicts
+
+
+def main():
+    host = os.getenv("HOST", "127.0.0.1")
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run("server.main:app", host=host, port=port, reload=False)
+
+
+if __name__ == "__main__":
+    main()

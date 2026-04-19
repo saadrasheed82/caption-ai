@@ -1,18 +1,19 @@
-# === AI Pipeline (v4.3) ===
-whisperx
-faster-whisper
-groq
-sentence-transformers
-pyspellchecker
-librosa
-soundfile
+# Full captioning pipeline currently requires Python 3.10-3.13.
+# The API shell can still boot on 3.14, but WhisperX dependency resolution does not.
+fastapi==0.136.0
+uvicorn==0.44.0
+pydantic==2.13.2
+python-dotenv==1.2.2
+python-multipart==0.0.26
+aiosqlite==0.22.1
+aiofiles==25.1.0
+pydub==0.25.1
+audioop-lts==0.2.2; python_version >= "3.13"
 numpy
-langdetect
-
-# === Backend (Full Stack - NEW) ===
-fastapi
-uvicorn[standard]
-aiosqlite
-python-multipart
-aiofiles
-python-dotenv
+librosa
+groq
+pyspellchecker
+sentence-transformers
+torch
+whisperx
+playwright

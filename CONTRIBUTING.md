@@ -54,7 +54,7 @@ Have an idea? [Open a feature request](https://github.com/morningstarweb/caption
 git clone https://github.com/YOUR_USERNAME/caption-ai.git
 cd caption-ai
 
-# Create virtual environment (Python 3.10+ required)
+# Create virtual environment (Python 3.10-3.13 required)
 python -m venv venv
 venv\Scripts\activate       # Windows
 source venv/bin/activate    # macOS/Linux

@@ -11,7 +11,6 @@ import aiofiles
 
 from ..database import get_db, DB_PATH
 from ..models import JobResponse, JobDetailResponse
-from ..pipeline_runner import run_pipeline_sync
 from ..progress import manager
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
@@ -19,6 +18,15 @@ logger = logging.getLogger(__name__)
 
 UPLOAD_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'storage', 'uploads')
 os.makedirs(UPLOAD_DIR, exist_ok=True)
+
+
+def start_pipeline_job(job_id: str, file_path: str, target_lang: str) -> None:
+    # Import the heavy AI pipeline only when a job actually starts.
+    from ..pipeline_runner import run_pipeline_sync
+
+    t = Thread(target=run_pipeline_sync, args=(job_id, file_path, target_lang))
+    t.daemon = True
+    t.start()
 
 @router.post("/", response_model=JobResponse)
 async def create_job(
@@ -47,9 +55,7 @@ async def create_job(
         await db.commit()
 
     # Start background thread for heavy processing
-    t = Thread(target=run_pipeline_sync, args=(job_id, file_path, target_lang))
-    t.daemon = True
-    t.start()
+    start_pipeline_job(job_id, file_path, target_lang)
 
     return JobResponse(
         job_id=job_id,
